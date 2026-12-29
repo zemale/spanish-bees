@@ -56,9 +56,34 @@ function pickVoice(bee){
   if (bee && BEE_VOICE[bee.id]) return BEE_VOICE[bee.id];
   return VOICE_BANK.length ? VOICE_BANK[0] : null;
 }
-function speak(text, bee){
-  if (!S.sound || !window.speechSynthesis) return;
+var curAudio = null;
+function hasCyr(t){ return /[А-Яа-яЁё]/.test(String(t)); }
+function audioSrc(text, bee){
   try {
+    var m = (typeof BEE_AUDIO !== 'undefined') ? BEE_AUDIO : null;
+    if (!m) return '';
+    var t = String(text);
+    if (hasCyr(t) && m.ru && m.ru[t]) return m.ru[t];
+    if (bee && m[bee.id] && m[bee.id][t]) return m[bee.id][t];
+    return '';
+  } catch (e) { return ''; }
+}
+function stopAudio(){
+  if (curAudio) { try { curAudio.pause(); curAudio.currentTime = 0; } catch (e) {} curAudio = null; }
+}
+function speak(text, bee){
+  if (!S.sound) return;
+  try {
+    stopAudio();
+    var src = audioSrc(text, bee);
+    if (src) {
+      var a = new Audio(src);
+      curAudio = a;
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function(){});
+      return;
+    }
+    if (!window.speechSynthesis) return;
     var u = new SpeechSynthesisUtterance(String(text).replace(/[¡¿]/g, ''));
     var v = pickVoice(bee);
     if (v) { u.voice = v; u.lang = v.lang || 'es-ES'; } else { u.lang = 'es-ES'; }
@@ -303,7 +328,7 @@ function finishLesson(){
 
 // ---------- КНОПКИ ----------
 document.addEventListener('DOMContentLoaded', function(){
-  $('sndBtn').onclick = function(){ S.sound = !S.sound; save(); syncSoundBtn(); if (S.sound && curBee) speak(curBee.hello, curBee); };
+  $('sndBtn').onclick = function(){ S.sound = !S.sound; save(); syncSoundBtn(); if (S.sound && curBee) speak(curBee.hello, curBee); else stopAudio(); };
   $('backHome').onclick = function(){ renderHome(); screen('home'); };
   $('lesBack').onclick = function(){ curBee = curBee || beeById(S.bee) || BEE_TUTORS[0]; renderTree(); screen('tree'); };
   $('prBack').onclick = function(){ curBee = curBee || beeById(S.bee) || BEE_TUTORS[0]; renderTree(); screen('tree'); };

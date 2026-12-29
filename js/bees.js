@@ -238,23 +238,23 @@ function beeSvg(b){
 
 // Голос, характер и цвет карточки для интерфейса
 var BEE_STYLE = {
-  pepi:{color:'#FF4D8D', pitch:1.55, rate:1.18, hello:'¡Hola! Soy Pepi. ¡Vamos, vamos!', start:'Быстро-быстро начинаем!', praise:'¡Sí! Быстро и верно!', oops:'Ой, не то. Давай ещё раз, быстро!'},
-  teo:{color:'#F5A300', pitch:0.85, rate:0.88, hello:'Hola. Soy Teo. Con calma.', start:'Сядем поудобнее и всё разберём.', praise:'Верно. Спокойно и точно.', oops:'Не спеши. Попробуй ещё раз.'},
-  lucas:{color:'#22A06B', pitch:1.05, rate:1.12, hello:'¡Buenas! Soy Lucas.', start:'Ну что, посмотрим, на что ты способна.', praise:'Ха, не ожидал! Правильно.', oops:'Ха, мимо. Думай!'},
-  octavia:{color:'#8B5CF6', pitch:1.5, rate:1.25, hello:'¡Holaaa! Soy Octavia, ¡qué alegría!', start:'Ой, как интересно! Начинаем!', praise:'¡Bravo! Ты болтаешь всё лучше!', oops:'Ой! Ничего, ещё разок!'},
-  diego:{color:'#FF3B30', pitch:1.45, rate:1.18, hello:'¡Hola! Soy Diego. ¡Increíble!', start:'¡Vamos! Это будет невероятно!', praise:'¡Increíble! Просто огонь!', oops:'Почти! Ещё раз, смелее!'},
-  bota:{color:'#00B8D9', pitch:0.9, rate:1.0, hello:'Hola. Soy Bota. Programa iniciado.', start:'Урок запущен. Внимание на экран.', praise:'Верно. Ошибка: 0.', oops:'Ошибка. Попробуй снова.'},
-  teresa:{color:'#A78BDA', pitch:1.15, rate:0.78, hello:'Hola... Soy Teresa. Sin prisa.', start:'Не спеши... начнём потихоньку.', praise:'Правильно... молодец, не торопись.', oops:'Ничего... попробуй ещё раз.'},
-  cayetano:{color:'#2F7FE0', pitch:0.65, rate:0.8, hello:'¡Hola! Soy Cayetano.', start:'Слушай сказку испанских слов...', praise:'Верно. Как в сказке.', oops:'Не беда. Ещё разок.'},
-  javi:{color:'#22C55E', pitch:1.3, rate:1.1, hello:'¡Hola, hola! Soy Javi.', start:'Хи-хи, сейчас пошалим со словами!', praise:'Эх ты, умница! Правильно!', oops:'Ага, попался! Ещё раз.'},
-  blanca:{color:'#38BDF8', pitch:1.35, rate:0.92, hello:'¡Hola, corazón! Soy Blanca.', start:'Тихо-тихо, моя хорошая, начнём.', praise:'¡Qué bonito! Верно, сердце.', oops:'Не расстраивайся, попробуй ещё.'},
-  maria:{color:'#D97706', pitch:1.05, rate:0.85, hello:'Buenos días. Soy María. Encantada.', start:'Пожалуйста, не волнуйся. Начнём спокойно.', praise:'Очень хорошо. Я горжусь.', oops:'Ничего страшного, милая. Ещё раз.'},
-  carmen:{color:'#E11D48', pitch:1.25, rate:1.12, hello:'¡Eh, hola! Soy Carmen.', start:'Правила? Какие правила! Просто говори!', praise:'Вот это по-нашему! Правильно.', oops:'Не-а. Давай по-новому!'},
-  rosa:{color:'#F472B6', pitch:1.3, rate:0.88, hello:'Hola... Soy Rosa.', start:'Как цветочек, слово раскроется.', praise:'Как цветочек расцвёл! Верно.', oops:'Ничего, попробуй ещё.'},
-  santiago:{color:'#2563EB', pitch:1.25, rate:1.15, hello:'¡Hola! ¡Soy Santiago! ¡Vamos!', start:'Разминка окончена! Вперёд!', praise:'¡Vamos! Ты в отличной форме!', oops:'Мимо! Ещё подход!'},
-  joaquin:{color:'#F59E0B', pitch:0.95, rate:0.92, hello:'¡Hola! Soy Joaquín. ¡Qué rico!', start:'Сперва разогреем аппетит словами!', praise:'Вкусно! То есть верно!', oops:'Пересолила! Давай ещё раз.'},
-  isabel:{color:'#DB2777', pitch:1.3, rate:1.05, hello:'¡Hola! Soy Isabel. ¡Olé!', start:'Споём это слово? Начинаем!', praise:'¡Olé! Правильно, красавица.', oops:'Не беда! Ещё раз, с огоньком!'},
-  paloma:{color:'#0EA5E9', pitch:1.45, rate:1.1, hello:'¡Hola! Soy Paloma. ¡Vamos a viajar!', start:'Собираем чемодан! Едем учить!', praise:'¡Genial! Летим дальше!', oops:'Ой, не туда! Ещё разок!'}
+  pepi:{color:'#FF4D8D', pitch:1.55, rate:1.18, hello:'¡Hola! Soy Pepi. ¡Vamos, vamos!', start:'Быстро-быстро начинаем!', praise:'¡Sí! ¡Rapidito y bien!', oops:'¡Casi! Otra vez, rápido.', praiseRu:'Да! Быстро и верно!', oopsRu:'Почти! Ещё раз, быстро.'},
+  teo:{color:'#F5A300', pitch:0.85, rate:0.88, hello:'Hola. Soy Teo. Con calma.', start:'Сядем поудобнее и всё разберём.', praise:'Muy bien. Con calma.', oops:'Sin prisa. Prueba otra vez.', praiseRu:'Очень хорошо. Спокойно.', oopsRu:'Не спеши. Попробуй ещё раз.'},
+  lucas:{color:'#22A06B', pitch:1.05, rate:1.12, hello:'¡Buenas! Soy Lucas.', start:'Ну что, посмотрим, на что ты способна.', praise:'¡Ja! ¡Correcto!', oops:'Casi, casi. Piensa.', praiseRu:'Ха! Правильно!', oopsRu:'Почти. Думай!'},
+  octavia:{color:'#8B5CF6', pitch:1.5, rate:1.25, hello:'¡Holaaa! Soy Octavia, ¡qué alegría!', start:'Ой, как интересно! Начинаем!', praise:'¡Bravo! ¡Genial!', oops:'¡Ay! Otra vez, ¡venga!', praiseRu:'Браво! Отлично!', oopsRu:'Ой! Давай ещё разок!'},
+  diego:{color:'#FF3B30', pitch:1.45, rate:1.18, hello:'¡Hola! Soy Diego. ¡Increíble!', start:'¡Vamos! Это будет невероятно!', praise:'¡Increíble! ¡Perfecto!', oops:'¡Casi! Otra vez, ¡más!', praiseRu:'Невероятно! Просто огонь!', oopsRu:'Почти! Ещё раз, смелее!'},
+  bota:{color:'#00B8D9', pitch:0.9, rate:1.0, hello:'Hola. Soy Bota. Programa iniciado.', start:'Урок запущен. Внимание на экран.', praise:'Correcto. Cero errores.', oops:'Error. Inténtalo de nuevo.', praiseRu:'Верно. Ноль ошибок.', oopsRu:'Ошибка. Попробуй снова.'},
+  teresa:{color:'#A78BDA', pitch:1.15, rate:0.78, hello:'Hola... Soy Teresa. Sin prisa.', start:'Не спеши... начнём потихоньку.', praise:'Muy bien... despacito.', oops:'No pasa nada... otra vez.', praiseRu:'Очень хорошо... не торопись.', oopsRu:'Ничего... попробуй ещё раз.'},
+  cayetano:{color:'#2F7FE0', pitch:0.65, rate:0.8, hello:'¡Hola! Soy Cayetano.', start:'Слушай сказку испанских слов...', praise:'Correcto. Como un cuento.', oops:'No pasa nada. Otra vez.', praiseRu:'Верно. Как в сказке.', oopsRu:'Не беда. Ещё разок.'},
+  javi:{color:'#22C55E', pitch:1.3, rate:1.1, hello:'¡Hola, hola! Soy Javi.', start:'Хи-хи, сейчас пошалим со словами!', praise:'¡Eres muy lista!', oops:'¡Ja! Casi. Otra vez.', praiseRu:'Умница! Правильно!', oopsRu:'Ага, попался! Ещё раз.'},
+  blanca:{color:'#38BDF8', pitch:1.35, rate:0.92, hello:'¡Hola, corazón! Soy Blanca.', start:'Тихо-тихо, моя хорошая, начнём.', praise:'¡Qué bonito! Muy bien.', oops:'No te preocupes. Prueba otra vez.', praiseRu:'Как красиво! Верно.', oopsRu:'Не расстраивайся, попробуй ещё.'},
+  maria:{color:'#D97706', pitch:1.05, rate:0.85, hello:'Buenos días. Soy María. Encantada.', start:'Пожалуйста, не волнуйся. Начнём спокойно.', praise:'Muy bien. Estoy orgullosa.', oops:'No pasa nada, cariño. Otra vez.', praiseRu:'Очень хорошо. Я горжусь.', oopsRu:'Ничего страшного, милая. Ещё раз.'},
+  carmen:{color:'#E11D48', pitch:1.25, rate:1.12, hello:'¡Eh, hola! Soy Carmen.', start:'Правила? Какие правила! Просто говори!', praise:'¡Eso es! ¡Correcto!', oops:'No. Vamos otra vez.', praiseRu:'Вот это по-нашему! Правильно.', oopsRu:'Не-а. Давай по-новому!'},
+  rosa:{color:'#F472B6', pitch:1.3, rate:0.88, hello:'Hola... Soy Rosa.', start:'Как цветочек, слово раскроется.', praise:'¡Como una flor! Muy bien.', oops:'No pasa nada. Otra vez.', praiseRu:'Как цветочек расцвёл! Верно.', oopsRu:'Ничего, попробуй ещё.'},
+  santiago:{color:'#2563EB', pitch:1.25, rate:1.15, hello:'¡Hola! ¡Soy Santiago! ¡Vamos!', start:'Разминка окончена! Вперёд!', praise:'¡Vamos! ¡Estás en forma!', oops:'¡Casi! ¡Otro intento!', praiseRu:'Давай! Ты в отличной форме!', oopsRu:'Мимо! Ещё подход!'},
+  joaquin:{color:'#F59E0B', pitch:0.95, rate:0.92, hello:'¡Hola! Soy Joaquín. ¡Qué rico!', start:'Сперва разогреем аппетит словами!', praise:'¡Muy rico! ¡Bien hecho!', oops:'Casi. Otra vez, con calma.', praiseRu:'Вкусно! То есть верно!', oopsRu:'Чуть не то! Давай ещё раз.'},
+  isabel:{color:'#DB2777', pitch:1.3, rate:1.05, hello:'¡Hola! Soy Isabel. ¡Olé!', start:'Споём это слово? Начинаем!', praise:'¡Olé! ¡Correcto!', oops:'No pasa nada. ¡Otra vez con fuego!', praiseRu:'Оле! Правильно!', oopsRu:'Не беда! Ещё раз, с огоньком!'},
+  paloma:{color:'#0EA5E9', pitch:1.45, rate:1.1, hello:'¡Hola! Soy Paloma. ¡Vamos a viajar!', start:'Собираем чемодан! Едем учить!', praise:'¡Genial! ¡Seguimos viajando!', oops:'¡Ay, no! Otra vez.', praiseRu:'Отлично! Летим дальше!', oopsRu:'Ой, не туда! Ещё разок!'}
 };
 BEE_TUTORS.forEach(function(b){
   var e = BEE_STYLE[b.id] || {};
