@@ -1,0 +1,7 @@
+_shots/
+.probe/
+probe*
+.env
+_bak/
+*.bak_*
+preview.html
