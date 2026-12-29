@@ -29,20 +29,39 @@ function screen(id){
 }
 
 // ---------- ОЗВУЧКА ----------
-function pickVoice(){
+var VOICE_BANK = [];
+var BEE_VOICE = {};
+var VOICE_SIG = '';
+function loadVoices(){
   try {
-    var vs = window.speechSynthesis.getVoices();
-    for (var i=0;i<vs.length;i++) if (/^es/i.test(vs[i].lang)) return vs[i];
+    if (!window.speechSynthesis || typeof window.speechSynthesis.getVoices !== 'function') return;
+    var all = window.speechSynthesis.getVoices();
+    if (!all || !all.length) return;
+    var es = [], other = [];
+    for (var i=0;i<all.length;i++){
+      var l = String(all[i].lang || '').toLowerCase();
+      if (l.indexOf('es') === 0) es.push(all[i]); else other.push(all[i]);
+    }
+    var bank = es.concat(other);
+    var sig = '';
+    for (var j=0;j<bank.length;j++) sig += (bank[j].voiceURI || bank[j].name || '') + '|';
+    if (sig === VOICE_SIG) return;
+    VOICE_SIG = sig;
+    VOICE_BANK = bank;
+    for (var k=0;k<BEE_TUTORS.length;k++){ BEE_VOICE[BEE_TUTORS[k].id] = VOICE_BANK[k % VOICE_BANK.length]; }
   } catch (e) {}
-  return null;
+}
+function pickVoice(bee){
+  if (!VOICE_BANK.length) loadVoices();
+  if (bee && BEE_VOICE[bee.id]) return BEE_VOICE[bee.id];
+  return VOICE_BANK.length ? VOICE_BANK[0] : null;
 }
 function speak(text, bee){
   if (!S.sound || !window.speechSynthesis) return;
   try {
     var u = new SpeechSynthesisUtterance(String(text).replace(/[¡¿]/g, ''));
-    var v = pickVoice();
-    if (v) u.voice = v;
-    u.lang = 'es-ES';
+    var v = pickVoice(bee);
+    if (v) { u.voice = v; u.lang = v.lang || 'es-ES'; } else { u.lang = 'es-ES'; }
     u.pitch = (bee && bee.pitch) || 1.1;
     u.rate = (bee && bee.rate) || 1;
     window.speechSynthesis.cancel();
@@ -293,5 +312,5 @@ document.addEventListener('DOMContentLoaded', function(){
   syncSoundBtn();
   renderHome();
   if (S.bee && beeById(S.bee)) curBee = beeById(S.bee);
-  if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function') { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+  if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function') { try { window.speechSynthesis.getVoices(); loadVoices(); } catch (e) {} }
 });
