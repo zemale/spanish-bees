@@ -375,6 +375,8 @@ function finishLesson(){
 // ---------- СОЗДАЙ СВОЮ ПЧЁЛКУ ----------
 var avDraft = null, avTab = 'body';
 var AV_TABS = [['body','Тело'],['color','Цвет'],['stripe','Полоски'],['mouth','Улыбка'],['wings','Крылья'],['acc','Аксессуары']];
+var AV_COLOR_NAMES = ['Солнечный','Лимонный','Абрикосовый','Розовый','Нежно-розовый','Небесный','Салатовый','Сиреневый','Кремовый'];
+var AV_STRIPE_NAMES = ['Коричневые','Медовые','Розовые','Фиолетовые','Бирюзовые','Зелёные','Красные','Белые'];
 function cloneAv(a){
   return {body:a.body, color:a.color, stripe:a.stripe, mouth:a.mouth, wings:a.wings, wingColor:a.wingColor, acc:(a.acc || []).slice()};
 }
@@ -427,29 +429,48 @@ function renderCreate(){
     tb.appendChild(b);
   });
   var o = $('avOpts'); o.innerHTML = '';
-  function addBtn(label, on, fn, sub){
+  function thumbOf(patch, acc){
+    var a = cloneAv(avDraft);
+    for (var k in patch) if (patch.hasOwnProperty(k)) a[k] = patch[k];
+    if (acc) a.acc = acc;
+    return '<span class="avthumb">' + avatarSvg(a, 't' + (++AV_N)) + '</span>';
+  }
+  function addBtn(label, on, fn, sub, thumb){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'avopt' + (on ? ' on' : '');
-    b.innerHTML = label + (sub ? '<span class="avsub">' + sub + '</span>' : '');
+    var h = '';
+    if (thumb) h += thumb;
+    if (label) h += '<span class="avlab">' + label + '</span>';
+    if (sub) h += '<span class="avsub">' + sub + '</span>';
+    b.innerHTML = h;
     b.onclick = fn;
     o.appendChild(b);
     return b;
   }
   if (avTab === 'body') {
-    AV_BODIES.forEach(function(x){ addBtn(esc(x.name), avDraft.body === x.id, function(){ avSet('body', x.id); }); });
+    AV_BODIES.forEach(function(x){
+      addBtn(esc(x.name), avDraft.body === x.id, function(){ avSet('body', x.id); }, '', thumbOf({body:x.id}));
+    });
   } else if (avTab === 'color') {
-    AV_COLORS.forEach(function(c){ var b = addBtn('', avDraft.color === c, function(){ avSet('color', c); }); b.classList.add('sw'); b.style.background = c; b.setAttribute('aria-label', c); });
+    AV_COLORS.forEach(function(c, i){
+      addBtn(esc(AV_COLOR_NAMES[i] || 'Цвет'), avDraft.color === c, function(){ avSet('color', c); }, '', thumbOf({color:c}));
+    });
   } else if (avTab === 'stripe') {
-    AV_STRIPES.forEach(function(c){ var b = addBtn('', avDraft.stripe === c, function(){ avSet('stripe', c); }); b.classList.add('sw'); b.style.background = c; b.setAttribute('aria-label', c); });
+    AV_STRIPES.forEach(function(c, i){
+      addBtn(esc(AV_STRIPE_NAMES[i] || 'Полоски'), avDraft.stripe === c, function(){ avSet('stripe', c); }, '', thumbOf({stripe:c}));
+    });
   } else if (avTab === 'mouth') {
-    AV_MOUTHS.forEach(function(m){ addBtn(esc(m.name), avDraft.mouth === m.id, function(){ avSet('mouth', m.id); }); });
+    AV_MOUTHS.forEach(function(m){
+      addBtn(esc(m.name), avDraft.mouth === m.id, function(){ avSet('mouth', m.id); }, '', thumbOf({mouth:m.id}));
+    });
   } else if (avTab === 'wings') {
-    AV_WINGS.forEach(function(w){ addBtn(esc(w.name), avDraft.wings === w.id, function(){ avSet('wings', w.id); }); });
+    AV_WINGS.forEach(function(w){
+      addBtn(esc(w.name), avDraft.wings === w.id, function(){ avSet('wings', w.id); }, '', thumbOf({wings:w.id}));
+    });
     var h = document.createElement('div'); h.className = 'avsec'; h.textContent = 'Цвет крыльев'; o.appendChild(h);
     AV_WINGCOLORS.forEach(function(c){
-      var b = addBtn('', avDraft.wingColor === c.c, function(){ avSet('wingColor', c.c); }, esc(c.name));
-      b.classList.add('sw', 'wg'); b.style.background = c.c; b.style.borderColor = c.s;
+      addBtn(esc(c.name), avDraft.wingColor === c.c, function(){ avSet('wingColor', c.c); }, '', thumbOf({wingColor:c.c}));
     });
   } else if (avTab === 'acc') {
     var info = document.createElement('div'); info.className = 'avsec';
@@ -457,8 +478,8 @@ function renderCreate(){
     o.appendChild(info);
     AV_ACC.forEach(function(a){
       var owned = avOwned(a.id), on = (avDraft.acc || []).indexOf(a.id) >= 0;
-      var sub = owned ? (on ? 'надето' : 'есть') : (a.price + ' 🍯');
-      addBtn(esc(a.name), on, function(){ avToggleAcc(a); }, sub);
+      var sub = owned ? (on ? '✓ надето' : 'есть') : (a.price + ' 🍯');
+      addBtn(esc(a.name), on, function(){ avToggleAcc(a); }, sub, thumbOf({}, [a.id]));
     });
   }
 }

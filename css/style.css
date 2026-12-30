@@ -154,17 +154,19 @@ body{background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFo
 @keyframes avhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes avsad{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(4px) rotate(-6deg)}}
 .avcreate{background:#FFFDF3;border:2px solid var(--line);border-radius:22px;padding:14px;margin:12px 0 16px}
-.avprev{width:190px;max-width:70%;margin:0 auto 10px}
+.avprev{width:200px;max-width:72%;margin:0 auto 10px}
 .avprev svg{display:block;width:100%;height:auto}
-.avtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.avtab{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.avtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.avtab{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:11px 16px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
 .avtab.on{background:var(--yellow);border-color:var(--yellow)}
-.avopts{display:flex;flex-wrap:wrap;gap:8px}
-.avopt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:10px 12px;font-size:14px;font-weight:700;cursor:pointer}
-.avopt.on{border-color:var(--pink);background:#FFEFF5}
-.avsub{font-size:11px;font-weight:600;color:var(--gray)}
-.avopt.sw{min-width:46px;width:46px;height:46px;padding:0;border-radius:50%}
-.avopt.sw.wg{width:auto;min-width:96px;height:auto;padding:8px 10px;border-radius:14px;border-width:3px}
-.avopt.sw.on{box-shadow:0 0 0 3px var(--pink)}
-.avsec{flex-basis:100%;font-size:12px;font-weight:700;color:var(--gray);margin-top:4px}
+.avopts{display:flex;flex-wrap:wrap;gap:10px}
+.avopt{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:112px;min-height:114px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:10px 8px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.avopt:active{transform:scale(.97)}
+.avopt.on{border-color:var(--pink);background:#FFEFF5;box-shadow:0 0 0 2px var(--pink) inset}
+.avthumb{display:block;width:80px;height:86px;line-height:0;pointer-events:none}
+.avthumb svg{display:block;width:100%;height:100%}
+.avlab{display:block;text-align:center;line-height:1.15;pointer-events:none}
+.avsub{font-size:12px;font-weight:700;color:var(--gray);pointer-events:none}
+.avopt.on .avsub{color:var(--pink)}
+.avsec{flex-basis:100%;font-size:13px;font-weight:800;color:var(--gray);margin-top:4px}
 .avnote{font-size:13px;color:var(--orange);font-weight:700;margin-top:8px}
