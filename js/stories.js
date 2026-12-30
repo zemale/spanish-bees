@@ -52,7 +52,7 @@ function stNext(b){
     var v = pickVoice(b);
     if (v) { u.voice = v; u.lang = v.lang || 'es-ES'; } else { u.lang = 'es-ES'; }
     u.pitch = (b && b.pitch) || 1.1;
-    u.rate = (b && b.rate) || 1;
+    u.rate = 0.95;
     u.onend = function(){ stTimeout = setTimeout(function(){ stNext(b); }, 300); };
     window.speechSynthesis.speak(u);
   } catch (e) {}
