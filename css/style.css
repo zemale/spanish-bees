@@ -194,9 +194,18 @@ body{background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFo
 .toast.on{transform:translate(-50%,0);opacity:1}
 .shopcard{cursor:pointer}
 
-.shopemo{font-size:58px;line-height:1;height:112px;display:flex;align-items:center;justify-content:center}
+.shopart{height:112px;display:flex;align-items:center;justify-content:center;padding:8px 0;box-sizing:border-box}
+.shopart svg{display:block;width:92px;height:92px}
+.gpic{display:block;width:54px;height:54px;line-height:0}
+.gpic svg{display:block;width:100%;height:100%}
 .garden{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;background:#F2FFF6;border:2px solid #BFE8C8;border-radius:22px;padding:14px;min-height:120px;margin-bottom:14px}
 .gflower{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:42px;line-height:1;animation:grow .5s ease}
 .gflower small{font-size:12px;color:#6B6B6B;font-weight:800}
 .gempty{grid-column:1/-1;color:#6B6B6B;font-size:14px;text-align:center;padding:14px 6px}
 @keyframes grow{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+
+.ico{display:inline-block;width:1.15em;height:1.15em;line-height:0;vertical-align:-.2em}
+.ico svg{display:block;width:100%;height:100%}
+.sp svg,.play svg{width:20px;height:20px;display:block}
+.hex .ico{width:1em;height:1em;vertical-align:-.12em}
+.snd .ico{width:1.05em;height:1.05em}
