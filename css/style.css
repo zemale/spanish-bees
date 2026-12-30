@@ -279,3 +279,43 @@ body{background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFo
 .hnavb{appearance:none;font-family:inherit;cursor:pointer;border:2.5px solid var(--c);background:#fff;color:var(--ink);font-weight:800;font-size:13px;padding:9px 13px;border-radius:16px}
 .hnavb:hover{background:#FFF7E0}
 
+
+
+/* ---------- ИСТОРИИ УЛЬЯ ---------- */
+.stlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.stcard{appearance:none;font-family:inherit;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:12px;cursor:pointer;transition:transform .16s,border-color .16s}
+.stcard:hover{transform:translateY(-3px);border-color:var(--yellow)}
+.stcard .start{width:66px;min-width:66px;display:block}
+.stcard .start svg{width:100%;height:auto;display:block}
+.sttxt{display:flex;flex-direction:column;gap:2px}
+.sttxt b{font-size:15px;font-weight:900;color:var(--ink);line-height:1.2}
+.sttxt i{font-style:normal;font-size:12.5px;color:var(--soft);font-weight:700}
+.stbee{font-size:11px;font-weight:800;color:var(--orange)}
+.stdone{background:var(--green);color:#fff;border-radius:8px;padding:1px 6px;font-size:10px}
+.stview{display:block}
+.sttop{margin-bottom:10px}
+.sthead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sthead .start{width:92px;min-width:92px}
+.sthead .start svg{width:100%;height:auto;display:block}
+.sthtxt h2{margin:0;font-size:22px;line-height:1.15;color:var(--ink)}
+.stsub{font-size:13px;color:var(--soft);font-weight:700;margin-top:4px}
+.stlines{display:flex;flex-direction:column;gap:10px;max-width:620px}
+.stline{background:#FFF9E8;border:2px solid #FFE9A8;border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.stes{appearance:none;font-family:inherit;background:none;border:none;padding:0;text-align:left;font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.3}
+.stes:hover{color:var(--orange)}
+.stru{display:none;font-size:14px;color:var(--gray);line-height:1.35}
+.stline.open .stru{display:block}
+.sttr{appearance:none;font-family:inherit;align-self:flex-start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-size:12px;font-weight:800;color:var(--soft);cursor:pointer}
+.sttr:hover{border-color:var(--yellow);color:var(--ink)}
+.stlisten{display:flex;gap:8px;margin:16px 0 6px;flex-wrap:wrap}
+.stqs{display:flex;flex-direction:column;gap:12px;max-width:620px}
+.stq{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px}
+.stqui{font-size:16px;font-weight:800;color:var(--ink);line-height:1.3}
+.stqui span{display:block;font-size:12.5px;font-weight:700;color:var(--soft);margin-top:2px}
+.stopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.stopt{appearance:none;font-family:inherit;cursor:pointer;background:#FFF9E8;border:2px solid #FFE9A8;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:800;color:var(--ink)}
+.stopt:disabled{opacity:.65;cursor:default}
+.stopt.good{background:#DFF7E4;border-color:var(--green);opacity:1}
+.stopt.bad{background:#FFE4E1;border-color:var(--red);opacity:1}
+.stres{margin-top:8px;font-size:13px;font-weight:800;color:var(--green);min-height:1em}
+

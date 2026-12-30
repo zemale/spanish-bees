@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFC400">
 <title>Испанский с пчёлами</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <div class="wrap">
@@ -24,7 +24,7 @@
     </div>
     <div id="avBox"></div>
     <div id="continueBox" style="display:none;margin-bottom:18px"></div>
-    <div class="hivebar"><button class="btn big" id="openHive" type="button">В общий улей</button></div>
+    <div class="hivebar"><button class="btn big" id="openHive" type="button">В общий улей</button> <button class="btn big" id="openStories" type="button">Истории улья</button></div>
     <div class="section-h">Выбери пчёлку <span>17 репетиторов</span></div>
     <div id="grid" class="grid"></div>
   </section>
@@ -140,6 +140,18 @@
     <div id="hiveBody"></div>
   </section>
 
+  <!-- ИСТОРИИ УЛЬЯ -->
+  <section id="stories" class="screen">
+    <div class="les-top">
+      <button class="btn ghost sm" id="storiesBack" type="button">← На главную</button>
+      <span class="pill">Истории улья</span>
+    </div>
+    <h2 class="les-title">Истории улья</h2>
+    <p class="hrdesc">У каждой пчелы своя история. Читай по-испански, открой перевод, послушай голосом пчелы и ответь на вопросы.</p>
+    <div id="storiesList" class="stlist"></div>
+    <div id="storyView" class="stview" style="display:none"></div>
+  </section>
+
   <!-- УРОК ПРОЙДЕН -->
   <section id="done" class="screen">
     <div class="done-card">
@@ -162,6 +174,7 @@
 <script src="js/audio-map.js?v=1"></script>
 <script src="js/app.js?v=10"></script>
 <script src="js/hive.js?v=2"></script>
+<script src="js/stories.js?v=1"></script>
   <div id="toast" class="toast"></div>
 </body>
 </html>
