@@ -1,6 +1,6 @@
 // Испанский с пчёлами — логика игры
 var KEY = 'spanish_bees_v1';
-var S = {bee:null, done:{}, honey:0, sound:true, av:null, own:{}};
+var S = {bee:null, done:{}, honey:0, sound:true, av:null, own:{}, food:{}, garden:[], nectarDay:'', fed:0};
 try {
   var raw = localStorage.getItem(KEY);
   if (raw) {
@@ -12,11 +12,15 @@ try {
       if (typeof p.sound === 'boolean') S.sound = p.sound;
       S.av = p.av || null;
       S.own = p.own || {};
+      S.food = p.food || {};
+      S.garden = p.garden || [];
+      S.nectarDay = p.nectarDay || '';
+      S.fed = p.fed || 0;
     }
   }
 } catch (e) {}
 function save(){
-  try { localStorage.setItem(KEY, JSON.stringify({bee:S.bee, done:S.done, honey:S.honey, sound:S.sound, av:S.av, own:S.own})); } catch (e) {}
+  try { localStorage.setItem(KEY, JSON.stringify({bee:S.bee, done:S.done, honey:S.honey, sound:S.sound, av:S.av, own:S.own, food:S.food, garden:S.garden, nectarDay:S.nectarDay, fed:S.fed})); } catch (e) {}
 }
 function $(id){ return document.getElementById(id); }
 function beeById(id){ for (var i=0;i<BEE_TUTORS.length;i++) if (BEE_TUTORS[i].id === id) return BEE_TUTORS[i]; return null; }
@@ -154,7 +158,9 @@ function renderHome(){
       eb.onclick = function(){ openCreate(); };
       var sb2 = document.createElement('button'); sb2.type = 'button'; sb2.className = 'btn ghost sm'; sb2.textContent = 'Лавка 🍯';
       sb2.onclick = function(){ openShop(); };
-      btns.appendChild(eb); btns.appendChild(sb2);
+      var gr2 = document.createElement('button'); gr2.type = 'button'; gr2.className = 'btn ghost sm'; gr2.textContent = 'Сад 🌸';
+      gr2.onclick = function(){ openGarden(); };
+      btns.appendChild(eb); btns.appendChild(sb2); btns.appendChild(gr2);
       ab.appendChild(pv); ab.appendChild(col); ab.appendChild(btns);
     } else {
       ab.className = 'avbox none';
@@ -506,6 +512,98 @@ function toast(t){
   toastT = setTimeout(function(){ el.className = 'toast'; }, 2600);
 }
 
+// ---------- ЕДА И ЦВЕТЫ ДЛЯ САДА ----------
+var SHOP_FOOD = [
+  {id:'honey', name:'Мёд', emoji:'🍯', price:5, say:'Ммм, мёд! Сладко-сладко!'},
+  {id:'candy', name:'Конфетка', emoji:'🍬', price:6, say:'Конфетка! ¡Qué rico!'},
+  {id:'berry', name:'Малинка', emoji:'🍓', price:6, say:'Малинка! Сочная!'},
+  {id:'cookie', name:'Печенька', emoji:'🍪', price:7, say:'Печенька! Хрум-хрум!'},
+  {id:'pollen', name:'Пыльца', emoji:'🌼', price:8, say:'Пыльца — любимая еда пчёл!'},
+  {id:'nectar', name:'Нектар', emoji:'🧃', price:10, say:'Свежий нектар! ¡Delicioso!'},
+  {id:'apple', name:'Яблочко', emoji:'🍎', price:5, say:'Яблочко! Хрусть!'},
+  {id:'cake', name:'Кекс', emoji:'🧁', price:12, say:'Кекс! Праздник!'}
+];
+var SHOP_FLOWERS = [
+  {id:'daisy', name:'Ромашка', emoji:'🌼', price:15},
+  {id:'clover', name:'Клевер', emoji:'🍀', price:16},
+  {id:'tulip', name:'Тюльпан', emoji:'🌷', price:18},
+  {id:'sunflower', name:'Подсолнух', emoji:'🌻', price:22},
+  {id:'rose', name:'Роза', emoji:'🌹', price:25},
+  {id:'blossom', name:'Сакура', emoji:'🌸', price:28},
+  {id:'lavender', name:'Лаванда', emoji:'🪻', price:30},
+  {id:'hibiscus', name:'Гибискус', emoji:'🌺', price:32}
+];
+var GARDEN_MAX = 12;
+function foodCount(id){ return S.food[id] || 0; }
+function foodTotal(){ var n = 0; for (var k in S.food) if (S.food.hasOwnProperty(k)) n += S.food[k]; return n; }
+function gardenCount(id){ var n = 0; for (var i = 0; i < S.garden.length; i++) if (S.garden[i] === id) n++; return n; }
+function flowerById(id){ for (var i = 0; i < SHOP_FLOWERS.length; i++) if (SHOP_FLOWERS[i].id === id) return SHOP_FLOWERS[i]; return null; }
+function buyFood(item){
+  if (S.honey < item.price) { shopNote('Не хватает ' + (item.price - S.honey) + ' 🍯. Капли дают за пройденные уроки — +30 за урок!'); return; }
+  S.honey -= item.price;
+  S.food[item.id] = foodCount(item.id) + 1;
+  save();
+  shopNote(item.name + ' — в корзинке! Открой карточку и нажми «Скормить» 🐝');
+  renderShop();
+}
+function feedFood(item){
+  if (foodCount(item.id) <= 0) return;
+  S.food[item.id] = foodCount(item.id) - 1;
+  S.fed = (S.fed || 0) + 1;
+  save();
+  shopNote('Пчёлке скормили ' + item.name + ' 🐝 ' + item.say);
+  renderShop();
+}
+function buyFlower(item){
+  if (S.honey < item.price) { shopNote('Не хватает ' + (item.price - S.honey) + ' 🍯. Капли дают за пройденные уроки — +30 за урок!'); return; }
+  if (S.garden.length >= GARDEN_MAX) { shopNote('В саду уже ' + GARDEN_MAX + ' цветов — полянка вся занята 🌸'); return; }
+  S.honey -= item.price;
+  S.garden.push(item.id);
+  save();
+  shopNote(item.name + ' посажена в сад! 🌱');
+  renderShop();
+}
+function gardenNote(t){
+  var n = $('gardenNote'); if (!n) return;
+  n.textContent = t || '';
+  n.style.display = t ? 'block' : 'none';
+  if (t) toast(t);
+}
+function openGarden(){
+  gardenNote('');
+  renderGarden();
+  screen('garden');
+}
+function harvest(){
+  var today = new Date().toDateString();
+  if (!S.garden.length) { gardenNote('Сначала посади цветы — они продаются в Улей-маркете, вкладка «Цветы» 🌸'); return; }
+  if (S.nectarDay === today) { gardenNote('Этот день уже собрали нектар. Загляни завтра 🌙'); return; }
+  var gain = S.garden.length;
+  S.nectarDay = today;
+  S.honey += gain;
+  save();
+  gardenNote('Собрано ' + gain + ' 🍯 нектара! Цветы благодарят 🌸');
+  renderGarden();
+}
+function renderGarden(){
+  var g = $('gardenGrid'); if (!g) return;
+  g.innerHTML = '';
+  var bal = $('gardenBal');
+  if (bal) bal.innerHTML = 'В саду <b>' + S.garden.length + '</b> из ' + GARDEN_MAX + ' цветов. Каждый день можно собрать по 1 🍯 с каждого цветка. У тебя <b>' + S.honey + ' 🍯</b>.';
+  if (!S.garden.length) {
+    var e = document.createElement('div'); e.className = 'gempty';
+    e.textContent = 'Пока пусто. Купи цветы в Улей-маркете (вкладка «Цветы») — они вырастут здесь 🌱';
+    g.appendChild(e);
+    return;
+  }
+  S.garden.forEach(function(id){
+    var f = flowerById(id) || {name:'Цветок', emoji:'🌸'};
+    var d = document.createElement('div'); d.className = 'gflower';
+    d.innerHTML = '<span>' + f.emoji + '</span><small>' + esc(f.name) + '</small>';
+    g.appendChild(d);
+  });
+}
+
 // ---------- УЛЕЙ-МАРКЕТ ----------
 var shopFilter = 'all';
 function shopNote(t){
@@ -558,10 +656,11 @@ function wearAcc(item){
 }
 function renderShop(){
   var av = safeAv();
-  $('shopBal').innerHTML = 'У тебя <b>' + S.honey + ' 🍯</b> капель мёда. Капли дают за пройденные уроки. На пчёлке может быть до 3 аксессуаров.';
   var worn = av.acc || [];
+  var bal = $('shopBal');
+  if (bal) bal.innerHTML = 'У тебя <b>' + S.honey + ' 🍯</b> капель мёда. Капли дают за пройденные уроки. В корзинке еды: <b>' + foodTotal() + '</b> · цветов в саду: <b>' + S.garden.length + '</b>.';
   var fl = $('shopFilters'); fl.innerHTML = '';
-  [['all','Все наряды'],['own','Мои'],['wear','Надето']].forEach(function(f){
+  [['all','Всё'],['acc','Наряды'],['food','Еда'],['flower','Цветы'],['own','Мои'],['wear','Надето']].forEach(function(f){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'avtab' + (shopFilter === f[0] ? ' on' : '');
@@ -571,6 +670,46 @@ function renderShop(){
   });
   var g = $('shopGrid'); g.innerHTML = '';
   var shown = 0;
+
+  if (shopFilter === 'food') {
+    SHOP_FOOD.forEach(function(it){
+      shown++;
+      var card = document.createElement('div'); card.className = 'shopcard';
+      var th = document.createElement('div'); th.className = 'shopthumb shopemo'; th.textContent = it.emoji;
+      var nm = document.createElement('div'); nm.className = 'shopname'; nm.textContent = it.name;
+      var cn = document.createElement('div'); cn.className = 'shopprice'; cn.textContent = 'в корзинке: ' + foodCount(it.id);
+      var pr = document.createElement('div'); pr.className = 'shopprice'; pr.textContent = it.price + ' 🍯';
+      var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'btn sm';
+      bb.textContent = 'Купить'; bb.onclick = function(){ buyFood(it); };
+      card.appendChild(th); card.appendChild(nm); card.appendChild(cn); card.appendChild(pr); card.appendChild(bb);
+      if (foodCount(it.id) > 0) {
+        var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn sm ghost';
+        fb.textContent = 'Скормить 🐝'; fb.onclick = function(){ feedFood(it); };
+        card.appendChild(fb);
+      }
+      g.appendChild(card);
+    });
+    if (!shown) { var e0 = document.createElement('div'); e0.className = 'shopempty'; e0.textContent = 'Еда пока не завезена.'; g.appendChild(e0); }
+    return;
+  }
+
+  if (shopFilter === 'flower') {
+    SHOP_FLOWERS.forEach(function(it){
+      shown++;
+      var card = document.createElement('div'); card.className = 'shopcard';
+      var th = document.createElement('div'); th.className = 'shopthumb shopemo'; th.textContent = it.emoji;
+      var nm = document.createElement('div'); nm.className = 'shopname'; nm.textContent = it.name;
+      var cn = document.createElement('div'); cn.className = 'shopprice'; cn.textContent = 'в саду: ' + gardenCount(it.id);
+      var pr = document.createElement('div'); pr.className = 'shopprice'; pr.textContent = it.price + ' 🍯';
+      var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'btn sm';
+      bb.textContent = 'Купить и посадить'; bb.onclick = function(){ buyFlower(it); };
+      card.appendChild(th); card.appendChild(nm); card.appendChild(cn); card.appendChild(pr); card.appendChild(bb);
+      g.appendChild(card);
+    });
+    if (!shown) { var e1 = document.createElement('div'); e1.className = 'shopempty'; e1.textContent = 'Цветы пока не завезены.'; g.appendChild(e1); }
+    return;
+  }
+
   AV_ACC.forEach(function(a){
     var owned = avOwned(a.id), on = worn.indexOf(a.id) >= 0;
     if (shopFilter === 'own' && !owned) return;
@@ -606,7 +745,7 @@ function renderShop(){
   });
   if (!shown) {
     var e = document.createElement('div'); e.className = 'shopempty';
-    e.textContent = shopFilter === 'wear' ? 'Пока ничего не надето — выбери наряд в «Все наряды».' : 'Пока ничего нет — купи первый наряд за капли мёда 🍯';
+    e.textContent = shopFilter === 'wear' ? 'Пока ничего не надето — выбери наряд в «Наряды».' : 'Пока ничего нет — купи первый наряд за капли мёда 🍯';
     g.appendChild(e);
   }
 }
@@ -625,6 +764,9 @@ document.addEventListener('DOMContentLoaded', function(){
   if (avBack) avBack.onclick = function(){ if (hasAv()) { screen('home'); } else { S.av = cloneAv(AV_DEF); save(); renderHome(); screen('home'); } };
   var openShopBtn = $('openShop'); if (openShopBtn) openShopBtn.onclick = function(){ openShop(); };
   var shopBackBtn = $('shopBack'); if (shopBackBtn) shopBackBtn.onclick = function(){ renderTree(); screen('tree'); };
+  var og = $('openGarden'); if (og) og.onclick = function(){ openGarden(); };
+  var gb = $('gardenBack'); if (gb) gb.onclick = function(){ renderTree(); screen('tree'); };
+  var hh = $('honeyHarvest'); if (hh) hh.onclick = function(){ harvest(); };
   syncSoundBtn();
   renderHome();
   if (!hasAv()) { try { openCreate(); } catch (e) {} }

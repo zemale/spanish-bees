@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFC400">
 <title>Испанский с пчёлами 🐝</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -33,6 +33,7 @@
     <div class="tbar">
       <button class="btn ghost sm" id="backHome" type="button">← Сменить пчёлку</button>
       <button class="btn ghost sm" id="openShop" type="button">Улей-маркет 🍯</button>
+      <button class="btn ghost sm" id="openGarden" type="button">Сад 🌸</button>
     </div>
     <div class="treehead">
       <div id="treeBee" class="art"></div>
@@ -112,6 +113,20 @@
     <div class="shopgrid" id="shopGrid"></div>
   </section>
 
+
+  <!-- САД -->
+  <section id="garden" class="screen">
+    <div class="les-top">
+      <button class="btn ghost sm" id="gardenBack" type="button">← Назад</button>
+      <span class="pill">Сад пчёлки</span>
+    </div>
+    <h2 class="les-title">Сад пчёлки 🌸</h2>
+    <div class="shopbal" id="gardenBal"></div>
+    <div class="shopnote" id="gardenNote" style="display:none"></div>
+    <div class="garden" id="gardenGrid"></div>
+    <button class="btn big" id="honeyHarvest" type="button">Собрать нектар 🌸</button>
+  </section>
+
   <!-- УРОК ПРОЙДЕН -->
   <section id="done" class="screen">
     <div class="done-card">
@@ -132,7 +147,7 @@
 <script src="js/avatar.js?v=1"></script>
 <script src="js/lessons.js?v=2"></script>
 <script src="js/audio-map.js?v=1"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/app.js?v=7"></script>
   <div id="toast" class="toast"></div>
 </body>
 </html>
