@@ -134,3 +134,37 @@ body{background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFo
   .lect{padding:14px 12px 16px}
   .pic{font-size:52px}
 }
+
+/* ===== МОЯ ПЧЁЛКА-АВАТАР ===== */
+.avbox{margin:0 0 18px}
+.avbox.none{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.avbox.have{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--yellow);border-radius:18px;background:#FFFDF3}
+.avmini{width:64px;flex:0 0 64px}
+.avmini svg{display:block;width:100%;height:auto}
+.avtxt{flex:1;min-width:0;font-size:13px;color:var(--gray);line-height:1.3}
+.avtxt b{display:block;font-size:15px;color:var(--ink)}
+.avbox.none .avtxt{flex-basis:100%}
+.createbtn{width:100%}
+.art.duo{display:flex;align-items:flex-end;gap:4px}
+.art.duo > svg:first-child{flex:1 1 58%;min-width:0}
+.me-av{flex:1 1 42%;min-width:0;display:block}
+.me-av svg{display:block;width:100%;height:auto}
+.me-av.hop{animation:avhop .5s ease-in-out 2}
+.me-av.sad{animation:avsad .6s ease-in-out}
+@keyframes avhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes avsad{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(4px) rotate(-6deg)}}
+.avcreate{background:#FFFDF3;border:2px solid var(--line);border-radius:22px;padding:14px;margin:12px 0 16px}
+.avprev{width:190px;max-width:70%;margin:0 auto 10px}
+.avprev svg{display:block;width:100%;height:auto}
+.avtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.avtab{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.avtab.on{background:var(--yellow);border-color:var(--yellow)}
+.avopts{display:flex;flex-wrap:wrap;gap:8px}
+.avopt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:10px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.avopt.on{border-color:var(--pink);background:#FFEFF5}
+.avsub{font-size:11px;font-weight:600;color:var(--gray)}
+.avopt.sw{min-width:46px;width:46px;height:46px;padding:0;border-radius:50%}
+.avopt.sw.wg{width:auto;min-width:96px;height:auto;padding:8px 10px;border-radius:14px;border-width:3px}
+.avopt.sw.on{box-shadow:0 0 0 3px var(--pink)}
+.avsec{flex-basis:100%;font-size:12px;font-weight:700;color:var(--gray);margin-top:4px}
+.avnote{font-size:13px;color:var(--orange);font-weight:700;margin-top:8px}

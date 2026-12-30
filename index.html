@@ -22,6 +22,7 @@
       <h1>Учи испанский<br>с <span class="hi">пчёлами</span> 🐝</h1>
       <p class="lead">Выбери свою пчёлку-репетитора. У каждой свой характер, голос и любимые словечки. Проходи уроки-соты: сначала короткая лекция, потом ролевая практика.</p>
     </div>
+    <div id="avBox"></div>
     <div id="continueBox" style="display:none;margin-bottom:18px"></div>
     <div class="section-h">Выбери пчёлку <span>17 репетиторов</span></div>
     <div id="grid" class="grid"></div>
@@ -81,6 +82,22 @@
     <div id="opts" class="opts"></div>
   </section>
 
+  <!-- СОЗДАЙ ПЧЁЛКУ -->
+  <section id="create" class="screen">
+    <div class="les-top">
+      <button class="btn ghost sm" id="avBack" type="button">← Назад</button>
+      <span class="pill">Твоя пчёлка</span>
+    </div>
+    <h2 class="les-title">Создай свою пчёлку</h2>
+    <div class="avcreate">
+      <div id="avPrev" class="avprev"></div>
+      <div id="avTabs" class="avtabs"></div>
+      <div id="avOpts" class="avopts"></div>
+      <div id="avNote" class="avnote" style="display:none"></div>
+    </div>
+    <button class="btn big" id="avDone" type="button">Готово! 🐝</button>
+  </section>
+
   <!-- УРОК ПРОЙДЕН -->
   <section id="done" class="screen">
     <div class="done-card">
@@ -98,8 +115,9 @@
   <div class="foot">🐝 Испанский с пчёлами · прогресс хранится в этом браузере</div>
 </div>
 <script src="js/bees.js?v=2"></script>
+<script src="js/avatar.js?v=1"></script>
 <script src="js/lessons.js?v=2"></script>
 <script src="js/audio-map.js?v=1"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
