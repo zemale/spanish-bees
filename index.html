@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFC400">
 <title>Испанский с пчёлами</title>
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <div class="wrap">
@@ -24,7 +24,7 @@
     </div>
     <div id="avBox"></div>
     <div id="continueBox" style="display:none;margin-bottom:18px"></div>
-    <div class="hivebar"><button class="btn big" id="openHive" type="button">В общий улей</button> <button class="btn big" id="openStories" type="button">Истории улья</button></div>
+    <div class="hivebar"><button class="btn big" id="openHive" type="button">В общий улей</button> <button class="btn big" id="openStories" type="button">Истории улья</button> <button class="btn big" id="openRadio" type="button">Радио улья</button></div>
     <div class="section-h">Выбери пчёлку <span>17 репетиторов</span></div>
     <div id="grid" class="grid"></div>
   </section>
@@ -140,6 +140,19 @@
     <div id="hiveBody"></div>
   </section>
 
+
+  <!-- РАДИО УЛЬЯ -->
+  <section id="radio" class="screen">
+    <div class="les-top">
+      <button class="btn ghost sm" id="radioBack" type="button">← На главную</button>
+      <span class="pill">Радио улья</span>
+    </div>
+    <h2 class="les-title">Радио улья</h2>
+    <p class="hrdesc">Семнадцать передач — по одной на каждую пчёлку. Ведущий сидит за своим столом с любимыми вещами, а в гости к нему приходит другая пчела. Короткое интервью на испанском: слушай, смотри перевод и отвечай на вопросы.</p>
+    <div id="radioList" class="stlist"></div>
+    <div id="showView" class="stview" style="display:none"></div>
+  </section>
+
   <!-- ИСТОРИИ УЛЬЯ -->
   <section id="stories" class="screen">
     <div class="les-top">
@@ -175,7 +188,9 @@
 <script src="js/app.js?v=10"></script>
 <script src="js/hive.js?v=2"></script>
 <script src="js/stories-audio.js?v=1"></script>
-<script src="js/stories.js?v=2"></script>
+<script src="js/stories.js?v=3"></script>
+<script src="js/radio-audio.js?v=1"></script>
+<script src="js/radio.js?v=1"></script>
   <div id="toast" class="toast"></div>
 </body>
 </html>

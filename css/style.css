@@ -319,3 +319,26 @@ body{background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFo
 .stopt.bad{background:#FFE4E1;border-color:var(--red);opacity:1}
 .stres{margin-top:8px;font-size:13px;font-weight:800;color:var(--green);min-height:1em}
 
+
+/* ---------- РАДИО УЛЬЯ ---------- */
+.btn.playing{background:var(--orange);border-color:var(--orange);color:#fff}
+.rdscene{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;background:#FFF9E8;border:2.5px solid #FFE9A8;border-radius:22px;padding:14px 16px;margin-bottom:12px;max-width:620px}
+.rdside{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rdbee{width:132px}
+.rdbee svg{width:100%;height:auto;display:block}
+.rdwho{font-size:12.5px;font-weight:900;color:var(--ink)}
+.rdrole{font-size:10.5px;font-weight:800;color:var(--orange)}
+.rdside.guest{margin-left:auto}
+.rdside.guest .rdbee{width:96px}
+.rdtable{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#E9C08A;border:2.5px solid #B98450;border-radius:14px;padding:8px 10px;margin-top:6px;max-width:220px}
+.rditem{display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;font-size:9.5px;font-weight:800;color:#5A3A12;text-align:center;line-height:1.1}
+.rditem svg{width:32px;height:32px}
+.rdintro{font-size:13.5px;font-weight:800;color:var(--soft);margin-bottom:12px;max-width:620px}
+.rdline{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.rdline.on{border-color:var(--yellow);background:#FFFDF2}
+.rdes{appearance:none;font-family:inherit;background:none;border:none;padding:0;text-align:left;font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.3}
+.rdes:hover{color:var(--orange)}
+.rdname{display:block;font-size:11px;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.rdline .stru{display:none}
+.rdline.open .stru{display:block}
+.stline.on{border-color:var(--yellow);background:#FFFDF2}

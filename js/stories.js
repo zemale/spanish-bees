@@ -28,23 +28,36 @@ function openStories(){
   }
 }
 var stQueue = [], stPos = 0, stTimeout = null;
+function stPlayUi(on){
+  var pb = $('stPlayAll');
+  if (!pb) return;
+  pb.classList.toggle('playing', !!on);
+  pb.textContent = on ? 'Играет…' : 'Слушать историю';
+}
 function stStopAll(){
   stQueue = []; stPos = 0;
   if (stTimeout) { clearTimeout(stTimeout); stTimeout = null; }
   try { stopAudio(); } catch (e) {}
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  stPlayUi(false);
+  var els = document.querySelectorAll('#storyView .stline.on');
+  for (var i = 0; i < els.length; i++) els[i].classList.remove('on');
 }
 function stNext(b){
-  if (!S.sound || stPos >= stQueue.length) return;
+  if (stPos >= stQueue.length) return;
   var txt = stQueue[stPos++];
+  var prevOn = document.querySelectorAll('#storyView .stline.on');
+  for (var pi = 0; pi < prevOn.length; pi++) prevOn[pi].classList.remove('on');
+  var curOn = document.querySelector('#storyView .stline[data-i="' + (stPos - 1) + '"]');
+  if (curOn) curOn.classList.add('on');
   try {
     var src = audioSrc(txt, b);
     if (src) {
       var a = new Audio(src);
       curAudio = a;
-      a.onended = function(){ stTimeout = setTimeout(function(){ stNext(b); }, 300); };
+      a.onended = function(){ stTimeout = setTimeout(function(){ if (stPos >= stQueue.length) { stPlayUi(false); stQueue = []; stPos = 0; } else stNext(b); }, 300); };
       var pr = a.play();
-      if (pr && pr.catch) pr.catch(function(){ stTimeout = setTimeout(function(){ stNext(b); }, 300); });
+      if (pr && pr.catch) pr.catch(function(){ stTimeout = setTimeout(function(){ if (stPos >= stQueue.length) { stPlayUi(false); stQueue = []; stPos = 0; } else stNext(b); }, 300); });
       return;
     }
     if (!window.speechSynthesis) return;
@@ -53,7 +66,7 @@ function stNext(b){
     if (v) { u.voice = v; u.lang = v.lang || 'es-ES'; } else { u.lang = 'es-ES'; }
     u.pitch = (b && b.pitch) || 1.1;
     u.rate = 0.95;
-    u.onend = function(){ stTimeout = setTimeout(function(){ stNext(b); }, 300); };
+    u.onend = function(){ stTimeout = setTimeout(function(){ if (stPos >= stQueue.length) { stPlayUi(false); stQueue = []; stPos = 0; } else stNext(b); }, 300); };
     window.speechSynthesis.speak(u);
   } catch (e) {}
 }
@@ -93,14 +106,15 @@ function openStory(i){
         el.classList.toggle('open');
         this.textContent = el.classList.contains('open') ? 'скрыть перевод' : 'перевод';
       };
-      el.querySelector('.stes').onclick = function(){ stStopAll(); speak(s.lines[idx][0], b); };
+      el.querySelector('.stes').onclick = function(){ stStopAll(); try { if (!S.sound) { S.sound = true; save(); syncSoundBtn(); } } catch (e) {} speak(s.lines[idx][0], b); };
     })(ls[a]);
   }
   $('stPlayAll').onclick = function(){
-    if (!S.sound) { try { syncSoundBtn(); } catch (e) {} return; }
+    try { if (!S.sound) { S.sound = true; save(); syncSoundBtn(); } } catch (e) {}
     stStopAll();
     stQueue = s.lines.map(function(l){ return l[0]; });
     stPos = 0;
+    stPlayUi(true);
     stNext(b);
   };
   $('stStop').onclick = stStopAll;
