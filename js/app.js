@@ -496,12 +496,23 @@ function doneCreate(){
 }
 
 
+
+var toastT = null;
+function toast(t){
+  var el = $('toast'); if (!el) return;
+  el.textContent = t || '';
+  el.className = 'toast on';
+  if (toastT) clearTimeout(toastT);
+  toastT = setTimeout(function(){ el.className = 'toast'; }, 2600);
+}
+
 // ---------- УЛЕЙ-МАРКЕТ ----------
 var shopFilter = 'all';
 function shopNote(t){
   var n = $('shopNote'); if (!n) return;
   n.textContent = t || '';
   n.style.display = t ? 'block' : 'none';
+  if (t) toast(t);
 }
 function safeAv(){
   if (!hasAv()) { S.av = cloneAv(AV_DEF); save(); }
@@ -516,13 +527,14 @@ function openShop(){
 }
 function buyAcc(item){
   if (S.honey < item.price) {
-    shopNote('Не хватает капель: нужно ' + item.price + ' 🍯, а у тебя ' + S.honey);
+    var need = item.price - S.honey;
+    shopNote('Не хватает ' + need + ' 🍯. Капли дают за пройденные уроки — +30 за урок!');
     return;
   }
   S.honey -= item.price;
   S.own[item.id] = true;
   save();
-  shopNote('Куплено! ' + item.name + ' теперь твой 🎉 Нажми «Надеть».');
+  shopNote('Куплено! ' + item.name + ' теперь твой 🎉');
   renderShop();
 }
 function wearAcc(item){
@@ -571,6 +583,11 @@ function renderShop(){
     th.innerHTML = avatarSvg(a2, 's' + (++AV_N));
     var nm = document.createElement('div'); nm.className = 'shopname'; nm.textContent = a.name;
     card.appendChild(th); card.appendChild(nm);
+    card.onclick = function(ev){
+      var tg = ev.target;
+      if (tg && (tg.tagName === 'BUTTON' || (tg.closest && tg.closest('button')))) return;
+      wearAcc(a);
+    };
     if (!owned) {
       var pr = document.createElement('div'); pr.className = 'shopprice'; pr.textContent = a.price + ' 🍯';
       var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'btn sm shopbuy';
