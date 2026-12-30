@@ -209,3 +209,40 @@ body{background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFo
 .sp svg,.play svg{width:20px;height:20px;display:block}
 .hex .ico{width:1em;height:1em;vertical-align:-.12em}
 .snd .ico{width:1.05em;height:1.05em}
+
+
+/* ---------- УЛЕЙ ---------- */
+.hivebar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.hivebar .btn{flex:1 1 180px}
+.hivegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.hroom{appearance:none;font-family:inherit;text-align:left;cursor:pointer;background:#fff;border:3px solid var(--c);border-radius:24px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:3px;color:var(--ink);transition:transform .16s,box-shadow .16s;box-shadow:0 4px 0 rgba(0,0,0,.04)}
+.hroom:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(0,0,0,.10)}
+.hico{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:#FFF7D6;border-radius:14px;flex:none}
+.hico svg{width:30px;height:30px;display:block}
+.hico.big{width:60px;height:60px;border-radius:18px;background:#fff3c4}
+.hico.big svg{width:40px;height:40px}
+.hname{font-weight:900;font-size:18px;margin-top:6px}
+.hsub{font-size:12.5px;color:var(--soft);font-weight:700;line-height:1.25}
+.hmins{display:flex;gap:4px;align-items:center;margin-top:8px;min-height:34px}
+.hmini{width:34px;height:34px;display:inline-block}
+.hmini svg{width:100%;height:100%;display:block}
+.hempty{font-size:12px;color:var(--soft);font-weight:700}
+.hcnt{font-size:11.5px;font-weight:900;color:var(--c);margin-top:2px}
+.hroomview{animation:fade .2s ease}
+.hback{margin-bottom:12px}
+.hrhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.hrhead h3{margin:0;font-size:24px;font-weight:900}
+.hrsub{font-size:13px;color:var(--soft);font-weight:700}
+.hrdesc{color:var(--gray);line-height:1.45;margin:0 0 16px;max-width:600px}
+.hwho{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+.hbee{appearance:none;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2.5px solid var(--bc);border-radius:20px;padding:10px 14px 10px 10px;color:var(--ink)}
+.hbee:active{transform:scale(.99)}
+.hart{width:74px;height:74px;flex:none}
+.hart svg{width:100%;height:100%;display:block}
+.htxt{display:flex;flex-direction:column;gap:2px}
+.htxt b{font-size:17px;font-weight:900}
+.htxt i{font-size:12px;font-weight:800;font-style:normal;color:var(--bc)}
+.hru{font-size:13.5px;color:var(--gray);line-height:1.35}
+.hhear{font-size:11px;color:var(--soft);font-weight:800;margin-top:2px}
+.myroomart{width:170px;max-width:60%;margin:0 auto 14px}
+.myroomart svg{width:100%;height:auto;display:block}
