@@ -246,3 +246,36 @@ body{background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFo
 .hhear{font-size:11px;color:var(--soft);font-weight:800;margin-top:2px}
 .myroomart{width:170px;max-width:60%;margin:0 auto 14px}
 .myroomart svg{width:100%;height:auto;display:block}
+
+
+/* ---------- УЛЕЙ: дом в разрезе ---------- */
+.house{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.house .hroom{appearance:none;font-family:inherit;padding:0;border:3px solid var(--c);border-radius:22px;background:#fff;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.05);transition:transform .16s,box-shadow .16s}
+.house .hroom:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(0,0,0,.10)}
+.hscene{position:relative;display:block;width:100%;aspect-ratio:5/3;background:#FFF7E0;overflow:hidden}
+.hscene.big{aspect-ratio:5/3;border-radius:22px;border:3px solid var(--c);max-width:560px}
+.hscene svg.art{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.hfigs{position:absolute;left:0;top:0;right:0;bottom:0;display:block}
+.hfig{position:absolute;bottom:2%;width:21%;transform:translateX(-50%);display:block;cursor:pointer}
+.hscene.big .hfig{width:16%;max-width:84px}
+.hfig .hpic{display:block}
+.hfig .hpic svg{width:100%;height:auto;display:block}
+.hnm{display:block;text-align:center;font-size:10px;font-weight:900;color:var(--ink);margin-top:-8%;text-shadow:0 1px 0 #fff,0 0 5px #fff}
+.house .hnm{display:none}
+.hfig.walk .hpic{filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.hfig.me .hnm{color:var(--orange)}
+.hbub{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-2px) scale(.7);opacity:0;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:5px 9px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}
+.hbub.on{opacity:1;transform:translate(-50%,-2px) scale(1)}
+.hbub:after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--ink);margin-top:-1px}
+.hbub b{font-size:13px;font-weight:900;color:var(--ink);line-height:1.1}
+.hbub i{font-size:10.5px;font-style:normal;font-weight:700;color:var(--soft)}
+.hplate{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.hico.sm{width:34px;height:34px;border-radius:11px}
+.hico.sm svg{width:22px;height:22px}
+.hptxt{display:flex;flex-direction:column}
+.hptxt b{font-size:15px;font-weight:900;line-height:1.1}
+.hptxt i{font-size:11px;font-style:normal;font-weight:700;color:var(--soft);line-height:1.2}
+.hnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hnavb{appearance:none;font-family:inherit;cursor:pointer;border:2.5px solid var(--c);background:#fff;color:var(--ink);font-weight:800;font-size:13px;padding:9px 13px;border-radius:16px}
+.hnavb:hover{background:#FFF7E0}
+
