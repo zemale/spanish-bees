@@ -26,7 +26,7 @@ function wingOne(cx, cy, ws, rot){
     '<path d="M'+(cx-4)+' '+(cy-ry*0.55)+' Q'+(cx-rx*0.4)+' '+cy+' '+(cx-2)+' '+(cy+ry*0.5)+'" fill="none" stroke="#B7E4F7" stroke-width="2.5"/>';
 }
 
-function flowerSvg(cx, cy, r, color, center){
+function flowerAt(cx, cy, r, color, center){
   var s = '';
   for(var i=0;i<5;i++){
     var a = (i*72 - 90) * Math.PI / 180;
@@ -123,7 +123,7 @@ function headAcc(a, b, o){
       '<path d="M78 34 Q100 29 122 34" fill="none" stroke="'+c+'" stroke-width="6"/>';
   }
   if (a === 'hatFlower') {
-    return flowerSvg(126, 32, 9, '#F472B6', '#FFD23F');
+    return flowerAt(126, 32, 9, '#F472B6', '#FFD23F');
   }
   if (a === 'panama') {
     return '<ellipse cx="100" cy="43" rx="46" ry="9" fill="#F2E0B8" stroke="'+o+'" stroke-width="3.5"/>' +
@@ -156,14 +156,14 @@ function headAcc(a, b, o){
       '<path d="M88 22 Q100 14 112 22" fill="none" stroke="#B8AEA2" stroke-width="3"/>';
   }
   if (a === 'flowerEar') {
-    return flowerSvg(127, 42, 12, c, '#FFD23F') +
+    return flowerAt(127, 42, 12, c, '#FFD23F') +
       '<path d="M118 52 Q110 58 112 66" stroke="#2E7D5B" stroke-width="5" fill="none" stroke-linecap="round"/>';
   }
   if (a === 'flowerCrown') {
-    return flowerSvg(74, 38, 9, '#F472B6', '#FFD23F') + flowerSvg(100, 28, 10, '#FFD23F', '#F472B6') + flowerSvg(126, 38, 9, '#8B5CF6', '#FFD23F');
+    return flowerAt(74, 38, 9, '#F472B6', '#FFD23F') + flowerAt(100, 28, 10, '#FFD23F', '#F472B6') + flowerAt(126, 38, 9, '#8B5CF6', '#FFD23F');
   }
   if (a === 'sunflower') {
-    return flowerSvg(154, 98, 15, '#FFC93C', '#8B5A2B') +
+    return flowerAt(154, 98, 15, '#FFC93C', '#8B5A2B') +
       '<path d="M154 116 L154 134" stroke="#2E7D5B" stroke-width="5" fill="none"/>';
   }
   if (a === 'petals') {
