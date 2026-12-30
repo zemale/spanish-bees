@@ -149,9 +149,13 @@ function renderHome(){
       var pv = document.createElement('div'); pv.className = 'avmini'; pv.innerHTML = avatarSvg(myAv(), 'home');
       var col = document.createElement('div'); col.className = 'avtxt';
       col.innerHTML = '<b>Твоя пчёлка</b><span>Сидит рядом с репетитором и болеет за тебя</span>';
+      var btns = document.createElement('div'); btns.className = 'avbtns';
       var eb = document.createElement('button'); eb.type = 'button'; eb.className = 'btn ghost sm'; eb.textContent = 'Изменить 🐝';
       eb.onclick = function(){ openCreate(); };
-      ab.appendChild(pv); ab.appendChild(col); ab.appendChild(eb);
+      var sb2 = document.createElement('button'); sb2.type = 'button'; sb2.className = 'btn ghost sm'; sb2.textContent = 'Лавка 🍯';
+      sb2.onclick = function(){ openShop(); };
+      btns.appendChild(eb); btns.appendChild(sb2);
+      ab.appendChild(pv); ab.appendChild(col); ab.appendChild(btns);
     } else {
       ab.className = 'avbox none';
       var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn big createbtn'; cb.textContent = 'Создай свою пчёлку 🐝';
@@ -491,6 +495,105 @@ function doneCreate(){
   screen('home');
 }
 
+
+// ---------- УЛЕЙ-МАРКЕТ ----------
+var shopFilter = 'all';
+function shopNote(t){
+  var n = $('shopNote'); if (!n) return;
+  n.textContent = t || '';
+  n.style.display = t ? 'block' : 'none';
+}
+function safeAv(){
+  if (!hasAv()) { S.av = cloneAv(AV_DEF); save(); }
+  return S.av;
+}
+function openShop(){
+  safeAv();
+  shopFilter = 'all';
+  shopNote('');
+  renderShop();
+  screen('shop');
+}
+function buyAcc(item){
+  if (S.honey < item.price) {
+    shopNote('Не хватает капель: нужно ' + item.price + ' 🍯, а у тебя ' + S.honey);
+    return;
+  }
+  S.honey -= item.price;
+  S.own[item.id] = true;
+  save();
+  shopNote('Куплено! ' + item.name + ' теперь твой 🎉 Нажми «Надеть».');
+  renderShop();
+}
+function wearAcc(item){
+  var av = safeAv();
+  var acc = av.acc || [];
+  var at = acc.indexOf(item.id);
+  if (at >= 0) {
+    acc.splice(at, 1);
+    av.acc = acc;
+    save();
+    shopNote('');
+    renderShop();
+    return;
+  }
+  if (!avOwned(item.id)) { buyAcc(item); return; }
+  if (acc.length >= 3) { acc.shift(); shopNote('Сняла лишний аксессуар: на пчёлке максимум 3 штуки.'); }
+  acc.push(item.id);
+  av.acc = acc;
+  save();
+  renderShop();
+}
+function renderShop(){
+  var av = safeAv();
+  $('shopBal').innerHTML = 'У тебя <b>' + S.honey + ' 🍯</b> капель мёда. Капли дают за пройденные уроки. На пчёлке может быть до 3 аксессуаров.';
+  var worn = av.acc || [];
+  var fl = $('shopFilters'); fl.innerHTML = '';
+  [['all','Все наряды'],['own','Мои'],['wear','Надето']].forEach(function(f){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'avtab' + (shopFilter === f[0] ? ' on' : '');
+    b.textContent = f[1];
+    b.onclick = function(){ shopFilter = f[0]; shopNote(''); renderShop(); };
+    fl.appendChild(b);
+  });
+  var g = $('shopGrid'); g.innerHTML = '';
+  var shown = 0;
+  AV_ACC.forEach(function(a){
+    var owned = avOwned(a.id), on = worn.indexOf(a.id) >= 0;
+    if (shopFilter === 'own' && !owned) return;
+    if (shopFilter === 'wear' && !on) return;
+    shown++;
+    var card = document.createElement('div');
+    card.className = 'shopcard' + (on ? ' on' : '') + (!owned ? ' locked' : '');
+    var a2 = cloneAv(av); a2.acc = [a.id];
+    var th = document.createElement('div'); th.className = 'shopthumb';
+    th.innerHTML = avatarSvg(a2, 's' + (++AV_N));
+    var nm = document.createElement('div'); nm.className = 'shopname'; nm.textContent = a.name;
+    card.appendChild(th); card.appendChild(nm);
+    if (!owned) {
+      var pr = document.createElement('div'); pr.className = 'shopprice'; pr.textContent = a.price + ' 🍯';
+      var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'btn sm shopbuy';
+      bb.textContent = 'Купить';
+      bb.onclick = function(){ buyAcc(a); };
+      card.appendChild(pr); card.appendChild(bb);
+    } else {
+      var st = document.createElement('div'); st.className = 'shopprice'; st.textContent = on ? 'надето' : 'есть';
+      var wb = document.createElement('button'); wb.type = 'button';
+      wb.className = 'btn sm ' + (on ? 'ghost' : '');
+      wb.textContent = on ? 'Снять' : 'Надеть';
+      wb.onclick = function(){ wearAcc(a); };
+      card.appendChild(st); card.appendChild(wb);
+    }
+    g.appendChild(card);
+  });
+  if (!shown) {
+    var e = document.createElement('div'); e.className = 'shopempty';
+    e.textContent = shopFilter === 'wear' ? 'Пока ничего не надето — выбери наряд в «Все наряды».' : 'Пока ничего нет — купи первый наряд за капли мёда 🍯';
+    g.appendChild(e);
+  }
+}
+
 // ---------- КНОПКИ ----------
 document.addEventListener('DOMContentLoaded', function(){
   $('sndBtn').onclick = function(){ S.sound = !S.sound; save(); syncSoundBtn(); if (S.sound && curBee) speak(curBee.hello, curBee); else stopAudio(); };
@@ -503,6 +606,8 @@ document.addEventListener('DOMContentLoaded', function(){
   if (avDone) avDone.onclick = function(){ doneCreate(); };
   var avBack = $('avBack');
   if (avBack) avBack.onclick = function(){ if (hasAv()) { screen('home'); } else { S.av = cloneAv(AV_DEF); save(); renderHome(); screen('home'); } };
+  var openShopBtn = $('openShop'); if (openShopBtn) openShopBtn.onclick = function(){ openShop(); };
+  var shopBackBtn = $('shopBack'); if (shopBackBtn) shopBackBtn.onclick = function(){ renderTree(); screen('tree'); };
   syncSoundBtn();
   renderHome();
   if (!hasAv()) { try { openCreate(); } catch (e) {} }
