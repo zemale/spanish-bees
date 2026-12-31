@@ -157,5 +157,145 @@ var LESSONS = [
       {bee:'Compré un billete. ¿Cómo dices «у меня есть билет»?', ru:'', opts:['Tengo un billete','Soy un avión','Quiero playa'], ok:0},
       {bee:'¿Vamos a la playa?', ru:'Едем на пляж?', opts:['¡Vamos!','Adiós, pan','Tres'], ok:0}
     ]
+  },
+{
+    id:'numeros2', title:'Числа 11–100', emoji:'🔢', color:'#FFC400',
+    lecture:'Считаем дальше! После diez идут once (11), doce (12), trece (13), catorce (14), quince (15). Дальше: dieciséis, diecisiete, dieciocho, diecinueve, veinte. А «сто» — cien. ¡Vamos a contar!',
+    words:[
+      {es:'once', ru:'одиннадцать'},{es:'doce', ru:'двенадцать'},{es:'quince', ru:'пятнадцать'},
+      {es:'veinte', ru:'двадцать'},{es:'cien', ru:'сто'}
+    ],
+    steps:[
+      {bee:'Tengo once flores. ¿Qué número es once?', ru:'У меня одиннадцать цветов. Какое это число?', opts:['11','12','15'], ok:0},
+      {bee:'Doce abejas bailan. ¿Cuántas son?', ru:'Двенадцать пчёл танцуют. Сколько их?', opts:['10','12','20'], ok:1},
+      {bee:'Veinte panales en la colmena. ¿Qué número es veinte?', ru:'Двадцать сот в улье. Какое это число?', opts:['12','20','100'], ok:1},
+      {bee:'¿Cómo se dice «сто» по-испански?', ru:'Как по-испански будет «сто»?', opts:['Cien','Diez','Cinco'], ok:0}
+    ]
+  },
+  {
+    id:'escuela', title:'Школа', emoji:'🎒', color:'#0EA5E9',
+    lecture:'Утром пчёлы летят в escuela (школа). Там есть libro (книга), lápiz (карандаш), mesa (стол) и silla (стул). Учительница — la profesora. ¿Qué hay en tu mochila?',
+    words:[
+      {es:'libro', ru:'книга'},{es:'lápiz', ru:'карандаш'},{es:'mesa', ru:'стол'},
+      {es:'silla', ru:'стул'},{es:'escuela', ru:'школа'}
+    ],
+    steps:[
+      {bee:'¿Qué es libro?', ru:'Что значит libro?', opts:['Книга','Ручка','Стол'], ok:0},
+      {bee:'Escribo con un lápiz. ¿Qué es lápiz?', ru:'Я пишу карандашом. Что такое lápiz?', opts:['Карандаш','Книга','Стул'], ok:0},
+      {bee:'¿Dónde estudias?', ru:'Где ты учишься?', opts:['En la escuela','En la playa','En la sopa'], ok:0},
+      {bee:'La profesora escribe en la pizarra. ¿Quién es?', ru:'Учительница пишет на доске. Кто это?', opts:['La profesora','El gato','El pan'], ok:0}
+    ]
+  },
+  {
+    id:'cuerpo', title:'Тело', emoji:'🖐', color:'#FF7A00',
+    lecture:'У пчёл тоже есть cuerpo (тело): cabeza (голова), ojos (глаза), крылья (alas). А у тебя — mano (рука), pie (нога), nariz (нос). ¡Toca tu cabeza!',
+    words:[
+      {es:'cabeza', ru:'голова'},{es:'mano', ru:'рука'},{es:'pie', ru:'нога'},
+      {es:'ojos', ru:'глаза'},{es:'nariz', ru:'нос'}
+    ],
+    steps:[
+      {bee:'¿Qué es cabeza?', ru:'Что такое cabeza?', opts:['Голова','Рука','Нога'], ok:0},
+      {bee:'Toca tu mano. ¿Qué es mano?', ru:'Что такое mano?', opts:['Рука','Голова','Нос'], ok:0},
+      {bee:'Tengo dos ojos. ¿Qué son ojos?', ru:'Что такое ojos?', opts:['Глаза','Уши','Ноги'], ok:0},
+      {bee:'¿Con qué hueles las flores?', ru:'Чем ты чувствуешь запах цветов?', opts:['Con la nariz','Con el pie','Con la mano'], ok:0}
+    ]
+  },
+  {
+    id:'ropa', title:'Одежда', emoji:'👕', color:'#FF4D8D',
+    lecture:'Пчёлам тоже нравится наряд! camisa (рубашка), vestido (платье), zapatos (туфли), sombrero (шляпа), bufanda (шарф). ¿Qué ropa te gusta?',
+    words:[
+      {es:'camisa', ru:'рубашка'},{es:'vestido', ru:'платье'},{es:'zapatos', ru:'туфли'},
+      {es:'sombrero', ru:'шляпа'},{es:'bufanda', ru:'шарф'}
+    ],
+    steps:[
+      {bee:'¿Qué es camisa?', ru:'Что такое camisa?', opts:['Рубашка','Платье','Шляпа'], ok:0},
+      {bee:'Hoy llevo un vestido amarillo. ¿Qué es vestido?', ru:'Сегодня на мне жёлтое платье. Что такое vestido?', opts:['Платье','Шарф','Туфли'], ok:0},
+      {bee:'En invierno necesito una bufanda. ¿Qué es bufanda?', ru:'Зимой мне нужен шарф. Что такое bufanda?', opts:['Шарф','Шляпа','Рубашка'], ok:0},
+      {bee:'¿Qué te pones en los pies?', ru:'Что ты надеваешь на ноги?', opts:['Los zapatos','El sombrero','La bufanda'], ok:0}
+    ]
+  },
+  {
+    id:'casa', title:'Дом', emoji:'🏠', color:'#22C55E',
+    lecture:'Вот улей, а вот и твой дом: casa (дом), puerta (дверь), ventana (окно), cocina (кухня), cama (кровать). ¿Cómo es tu casa?',
+    words:[
+      {es:'casa', ru:'дом'},{es:'puerta', ru:'дверь'},{es:'ventana', ru:'окно'},
+      {es:'cocina', ru:'кухня'},{es:'cama', ru:'кровать'}
+    ],
+    steps:[
+      {bee:'¿Qué es ventana?', ru:'Что такое ventana?', opts:['Окно','Дверь','Кровать'], ok:0},
+      {bee:'Abro la puerta. ¿Qué es puerta?', ru:'Я открываю дверь. Что такое puerta?', opts:['Дверь','Окно','Кухня'], ok:0},
+      {bee:'Mamá cocina en la cocina. ¿Dónde cocina?', ru:'Мама готовит на кухне. Где она готовит?', opts:['En la cocina','En la cama','En la ventana'], ok:0},
+      {bee:'¿Dónde duermes?', ru:'Где ты спишь?', opts:['En la cama','En la cocina','En la puerta'], ok:0}
+    ]
+  },
+  {
+    id:'cafe', title:'В кафе', emoji:'☕', color:'#C98A00',
+    lecture:'Заходим в кафе! Тут говорят: «Quiero un café, por favor» (хочу кофе, пожалуйста), просят la cuenta (счёт) и хвалят: ¡delicioso! (вкусно).',
+    words:[
+      {es:'café', ru:'кофе'},{es:'té', ru:'чай'},{es:'cuenta', ru:'счёт'},
+      {es:'delicioso', ru:'вкусный'},{es:'quiero', ru:'хочу'}
+    ],
+    steps:[
+      {bee:'¿Qué quieres beber?', ru:'Что ты хочешь выпить?', opts:['Un café, por favor','Una silla','Una puerta'], ok:0},
+      {bee:'¿Qué es la cuenta?', ru:'Что такое la cuenta?', opts:['Счёт','Кафе','Чай'], ok:0},
+      {bee:'La pizza está... ¡deliciosa!', ru:'Пицца... Как сказать «вкусная»?', opts:['Deliciosa','Muerta','Ventana'], ok:0},
+      {bee:'Camarero, la cuenta, por favor. ¿A quién llamas?', ru:'Официант, счёт, пожалуйста. Кого ты зовёшь?', opts:['Al camarero','A la ventana','Al pie'], ok:0}
+    ]
+  },
+  {
+    id:'deporte', title:'Спорт', emoji:'⚽', color:'#00C2A8',
+    lecture:'Пчёлы любят deporte (спорт): correr (бегать), fútbol (футбол), nadar (плавать), balón (мяч), ganar (побеждать). ¡A entrenar!',
+    words:[
+      {es:'deporte', ru:'спорт'},{es:'fútbol', ru:'футбол'},{es:'correr', ru:'бегать'},
+      {es:'nadar', ru:'плавать'},{es:'ganar', ru:'побеждать'}
+    ],
+    steps:[
+      {bee:'¿Qué es fútbol?', ru:'Что такое fútbol?', opts:['Футбол','Плавание','Бег'], ok:0},
+      {bee:'Me gusta nadar en el agua. ¿Qué es nadar?', ru:'Что такое nadar?', opts:['Плавать','Бегать','Побеждать'], ok:0},
+      {bee:'Quiero jugar con el balón. ¿Qué es balón?', ru:'Что такое balón?', opts:['Мяч','Спорт','Бег'], ok:0},
+      {bee:'¡Soy la primera! ¿Qué hago?', ru:'Я первая! Что я делаю?', opts:['Gano','Nado','Canto'], ok:0}
+    ]
+  },
+  {
+    id:'fiesta', title:'Праздники', emoji:'🎉', color:'#7C4DFF',
+    lecture:'В улье fiesta (праздник)! cumpleaños (день рождения), regalo (подарок), torta (торт), globos (шарики). ¡Feliz cumpleaños!',
+    words:[
+      {es:'fiesta', ru:'праздник'},{es:'cumpleaños', ru:'день рождения'},{es:'regalo', ru:'подарок'},
+      {es:'torta', ru:'торт'},{es:'globos', ru:'шарики'}
+    ],
+    steps:[
+      {bee:'¿Qué es cumpleaños?', ru:'Что такое cumpleaños?', opts:['День рождения','Праздник','Подарок'], ok:0},
+      {bee:'Te doy un regalo. ¿Qué es regalo?', ru:'Что такое regalo?', opts:['Подарок','Торт','Шарик'], ok:0},
+      {bee:'¡Cuántos globos! Son de colores. ¿Qué es globos?', ru:'Что такое globos?', opts:['Шарики','Торт','Подарки'], ok:0},
+      {bee:'¿Cómo felicitas a una amiga?', ru:'Как ты поздравишь подругу?', opts:['¡Feliz cumpleaños!','¡Adiós!','Tres'], ok:0}
+    ]
+  },
+  {
+    id:'profesiones', title:'Профессии', emoji:'👩‍⚕️', color:'#FF3B30',
+    lecture:'Кем быть? médico (врач), maestro (учитель), cocinero (повар), pintor (художник), bombero (пожарный). ¿Y quién quieres ser tú?',
+    words:[
+      {es:'médico', ru:'врач'},{es:'maestro', ru:'учитель'},{es:'cocinero', ru:'повар'},
+      {es:'pintor', ru:'художник'},{es:'bombero', ru:'пожарный'}
+    ],
+    steps:[
+      {bee:'¿Qué es médico?', ru:'Что такое médico?', opts:['Врач','Учитель','Повар'], ok:0},
+      {bee:'El cocinero cocina. ¿Qué es cocinero?', ru:'Что такое cocinero?', opts:['Повар','Художник','Пожарный'], ok:0},
+      {bee:'Pinta cuadros. ¿Quién es?', ru:'Он рисует картины. Кто он?', opts:['El pintor','El médico','El maestro'], ok:0},
+      {bee:'¿Quién quieres ser?', ru:'Кем ты хочешь стать?', opts:['Quiero ser médico','Quiero ser pan','Tengo hambre'], ok:0}
+    ]
+  },
+  {
+    id:'transporte', title:'Транспорт', emoji:'🚌', color:'#F59E0B',
+    lecture:'Пора в путь! coche (машина), autobús (автобус), tren (поезд), bici (велосипед), avión (самолёт). ¿En qué viajas?',
+    words:[
+      {es:'coche', ru:'машина'},{es:'autobús', ru:'автобус'},{es:'tren', ru:'поезд'},
+      {es:'bici', ru:'велосипед'},{es:'avión', ru:'самолёт'}
+    ],
+    steps:[
+      {bee:'¿Qué es autobús?', ru:'Что такое autobús?', opts:['Автобус','Поезд','Машина'], ok:0},
+      {bee:'Voy en tren a Madrid. ¿Qué es tren?', ru:'Что такое tren?', opts:['Поезд','Самолёт','Велосипед'], ok:0},
+      {bee:'En la ciudad voy en bici. ¿Qué es bici?', ru:'Что такое bici?', opts:['Велосипед','Машина','Автобус'], ok:0},
+      {bee:'¿En qué vuelas?', ru:'На чём ты летаешь?', opts:['En avión','En tren','En coche'], ok:0}
+    ]
   }
 ];
